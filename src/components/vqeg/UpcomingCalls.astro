@@ -1,0 +1,28 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const hybridCalls = ['21 December 2026', '18 January 2027', '1 February 2027', '15 February 2027'];
+---
+
+<ul class={Astro.props.class}>
+  <li>
+    14–18 December 2026,{' '}
+    <a class="underline" href={`${base}/meetings/virtual`}>
+      VQEG online meeting
+    </a>
+  </li>
+  {hybridCalls.map((date) => (
+    <li>
+      {date}, JEG-Hybrid,{' '}
+      <a class="underline" href="https://th-deg-de.zoom.us/j/81780467139#success">
+        Zoom meeting link
+      </a>
+    </li>
+  ))}
+  <li>
+    24–27 May 2027,{' '}
+    <a class="underline" href={`${base}/meetings/in-person`}>
+      VQEG in-person meeting
+    </a>{' '}
+    in New York, USA, hosted by AT&amp;T
+  </li>
+</ul>

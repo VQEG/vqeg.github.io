@@ -1,4 +1,5 @@
 ---
+import UpcomingCalls from '~/components/vqeg/UpcomingCalls.astro';
 import VqegLayout from '~/layouts/VqegLayout.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
@@ -100,10 +101,7 @@ const vision = [
       </div>
       <div class="border-t border-white/40 pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
         <h2 class="text-2xl font-bold">Upcoming conference calls</h2>
-        <ul class="mt-4 space-y-3 text-sm font-semibold">
-          <li>14–18 December 2026, VQEG online meeting</li>
-          <li>24–27 May 2027, VQEG in-person meeting in New York, USA, hosted by AT&amp;T</li>
-        </ul>
+        <UpcomingCalls class="mt-4 space-y-3 text-sm font-semibold" />
       </div>
     </div>
   </section>
