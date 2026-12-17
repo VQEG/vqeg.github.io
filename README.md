@@ -1,12 +1,12 @@
 # VQEG Website
 
-This repository holds the website of the Video Quality Experts Group (VQEG). It is a static site built with [Astro](https://astro.build). The pages are MDX files: Markdown with optional components. GitHub Actions builds the site and publishes it on GitHub Pages.
+This repository holds the website of the Video Quality Experts Group (VQEG). It is a static site built with [Astro](https://astro.build). Astro layouts render content from MDX, Markdown and JSON files. GitHub Actions builds the site and publishes it on GitHub Pages.
 
 The site was migrated from the old vqeg.org (Umbraco) at NTIA/ITS. The meeting and publication files were moved to a Cloudflare R2 bucket.
 
 ## How the site is built
 
-Every page is an MDX file in `src/data/page/`. The file path is the URL. For example, `src/data/page/projects/qah.mdx` becomes `/projects/qah`.
+Most pages have an MDX file in `src/data/page/`. The file path is the URL. For example, `src/data/page/projects/qah.mdx` becomes `/projects/qah`.
 
 When Astro builds the site, it runs three steps on the Markdown of every page. They are in `src/remark/`:
 
@@ -20,7 +20,7 @@ Page layouts and components are in `src/layouts/` and `src/components/`. Images 
 
 See [CONTENT-EDITING.md](CONTENT-EDITING.md) for the editor guide. In short:
 
-- Edit the MDX files in `src/data/page/` in any text editor, or on GitHub in the browser.
+- Edit page bodies in `src/data/page/`, individual sections in `src/data/sections/` and homepage fields in `src/data/home.json`. The [editor guide](CONTENT-EDITING.md) lists which files appear on each page.
 - Each push to `master` rebuilds and publishes the site within a few minutes.
 - Keep the `source` line in the frontmatter unchanged. It names the page of the old site that the file came from.
 

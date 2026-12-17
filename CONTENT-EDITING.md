@@ -1,8 +1,22 @@
 # Editing VQEG website content
 
+## Homepage and meeting sections
+
+Edit the relevant file in `src/data/`. Astro places each section on the page when it builds the site.
+
+- `sections/upcoming-calls.md` lists the calls on both the homepage and the Qualinet page. Add one list item per call in date order.
+- `home.json` contains the rest of the homepage copy, links and vision cards.
+- `sections/meeting-intro.md` appears next to the meeting photo.
+- `sections/meeting-venues.md` lists upcoming meetings in the orange panel.
+- `sections/meeting-details.md` contains the invitation and host information in that panel.
+- `page/meetings.mdx` contains the file archive and past meeting acknowledgements.
+- `sections/qualinet-intro.md` and `sections/qualinet-venues.md` appear before the shared calls on the Qualinet page. Edit the remaining sections in `page/projects/qualinet-vqeg.mdx`.
+
+Use Markdown for section files. Keep the existing HTML link to the host instructions if you want it to open in a new tab. Files in `sections/` do not create separate URLs.
+
 ## Pages
 
-Each page of the website is an MDX file in `src/data/page/`. The file path is the URL: `src/data/page/projects/example.mdx` is published at `/projects/example`.
+Most pages have an MDX file in `src/data/page/`. The file path is the URL: `src/data/page/projects/example.mdx` is published at `/projects/example`.
 
 A file starts with a short metadata block, followed by the page text in Markdown:
 
@@ -18,7 +32,7 @@ Write the page here.
 
 Use headings, paragraphs, links and bulleted lists for normal edits. Some files also have a `source` line in the metadata block. Leave it unchanged: it names the page of the old vqeg.org that the file came from.
 
-To publish a change, commit it to the `master` branch, for example with the edit button on GitHub. The site is rebuilt and online a few minutes later.
+On GitHub, edit the file on a new branch and open a pull request against `master`. Review the changes and check that CI passes. Merging the pull request publishes the site.
 
 ## Archive lists
 

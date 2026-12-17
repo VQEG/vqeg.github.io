@@ -1,60 +1,26 @@
 ---
-import UpcomingCalls from '~/components/vqeg/UpcomingCalls.astro';
+import home from '~/data/home.json';
+import { Content as UpcomingCalls } from '~/data/sections/upcoming-calls.md';
 import VqegLayout from '~/layouts/VqegLayout.astro';
 
 const base = import.meta.env.BASE_URL.endsWith('/') ? import.meta.env.BASE_URL : `${import.meta.env.BASE_URL}/`;
 const withBase = (path: string) => `${base}${path.replace(/^\//, '')}`;
-
-const vision = [
-  {
-    title: 'Collaborate',
-    image: '/media/p0cliijw/collaborate.png',
-    items: [
-      'Leverage resources from multiple organizations',
-      'Combine individual research efforts into general solutions',
-    ],
-  },
-  {
-    title: 'Connect',
-    image: '/media/xauonbcj/connect-img.jpg',
-    items: ['Convey industry needs to academic researchers', 'Promote communication among researchers'],
-  },
-  {
-    title: 'Achieve',
-    image: '/media/n0wphzxp/achieve-image.jpg',
-    items: [
-      'Develop new and improved methods',
-      'Prove method validity',
-      "Analyze cutting-edge technologies' impact on perceived quality",
-      'Drive new and improved international standards',
-    ],
-  },
-];
 ---
 
-<VqegLayout title="VQEG — Video Quality Experts Group">
+<VqegLayout title={home.title}>
   <section class="mx-auto grid max-w-6xl gap-10 px-5 py-12 md:grid-cols-2 md:items-center md:py-20">
     <div>
-      <p class="mb-4 font-semibold uppercase tracking-[0.18em] text-vqeg-red">Video Quality Experts Group</p>
-      <h1 class="max-w-xl text-4xl font-bold leading-tight text-vqeg-blue md:text-5xl">
-        VQEG brings international experts together
-      </h1>
-      <p class="mt-6 max-w-lg text-lg leading-8 text-slate-700">
-        VQEG provides a forum, via email lists and face-to-face meetings, for video quality assessment experts to
-        exchange information and work together on common goals.
-      </p>
+      <p class="mb-4 font-semibold uppercase tracking-[0.18em] text-vqeg-red">{home.organization}</p>
+      <h1 class="max-w-xl text-4xl font-bold leading-tight text-vqeg-blue md:text-5xl">{home.headline}</h1>
+      <p class="mt-6 max-w-lg text-lg leading-8 text-slate-700">{home.intro}</p>
       <a
         href={withBase('/projects')}
         class="mt-7 inline-block rounded bg-vqeg-blue-dark px-5 py-3 font-semibold text-white transition hover:bg-vqeg-blue"
       >
-        Explore VQEG projects
+        {home.projectsLabel}
       </a>
     </div>
-    <img
-      src={withBase('/media/f1tnuugd/home-tripic.jpg')}
-      alt="VQEG members collaborating"
-      class="w-full rounded-sm shadow-lg"
-    />
+    <img src={withBase('/media/f1tnuugd/home-tripic.jpg')} alt={home.imageAlt} class="w-full rounded-sm shadow-lg" />
   </section>
 
   <section
@@ -62,13 +28,11 @@ const vision = [
     style={`--connections-image: url('${withBase('/assets/CONNECTIONS.svg')}')`}
   >
     <div class="mx-auto max-w-6xl px-5">
-      <h2 class="vqeg-section-title">Who we work with</h2>
+      <h2 class="vqeg-section-title">{home.partnersHeading}</h2>
       <ul class="vqeg-work-list mt-5 text-lg font-semibold text-vqeg-blue">
-        <li>Industry</li>
-        <li>Academia</li>
-        <li>Government organizations</li>
-        <li>International Telecommunication Union (ITU)</li>
-        <li>Other standards-developing organizations</li>
+        {home.partners.map((partner) => (
+          <li>{partner}</li>
+        ))}
       </ul>
     </div>
   </section>
@@ -79,37 +43,31 @@ const vision = [
         <img src={withBase('/media/ssanpki5/screen-icon.svg')} alt="Screen" class="w-28" />
       </div>
       <div>
-        <h2 class="text-2xl font-bold">Meeting venues</h2>
-        <p class="mt-3">Meetings shift from country to country.</p>
+        <h2 class="text-2xl font-bold">{home.venuesHeading}</h2>
+        <p class="mt-3">{home.venuesIntro}</p>
         <ul class="mt-4 space-y-2 text-sm font-semibold">
-          <li>
-            <a href={withBase('/email-reflectors')} class="underline">
-              Email reflectors
-            </a>
-          </li>
-          <li>
-            <a href={withBase('/meetings')} class="underline">
-              Open meetings
-            </a>
-          </li>
-          <li>
-            <a href="https://www.linkedin.com/company/vqeg-video-quality-experts-group/" class="underline">
-              VQEG on LinkedIn
-            </a>
-          </li>
+          {home.links.map(({ label, url }) => (
+            <li>
+              <a href={url.startsWith('/') ? withBase(url) : url} class="underline">
+                {label}
+              </a>
+            </li>
+          ))}
         </ul>
       </div>
       <div class="border-t border-white/40 pt-6 md:border-t-0 md:border-l md:pl-8 md:pt-0">
-        <h2 class="text-2xl font-bold">Upcoming conference calls</h2>
-        <UpcomingCalls class="mt-4 space-y-3 text-sm font-semibold" />
+        <h2 class="text-2xl font-bold">{home.callsHeading}</h2>
+        <div class="mt-4 text-sm font-semibold [&_ul]:space-y-3 [&_a]:underline">
+          <UpcomingCalls />
+        </div>
       </div>
     </div>
   </section>
 
   <section class="mx-auto max-w-6xl px-5 py-16">
-    <h2 class="vqeg-section-title">VQEG vision</h2>
+    <h2 class="vqeg-section-title">{home.visionHeading}</h2>
     <div class="mt-8 grid gap-7 md:grid-cols-3">
-      {vision.map((item) => (
+      {home.vision.map((item) => (
         <article class="overflow-hidden rounded-sm border border-slate-200 bg-white shadow-sm">
           <>
             <img src={withBase(item.image)} alt="" class="h-44 w-full object-cover" />
@@ -130,21 +88,11 @@ const vision = [
   </section>
 
   <section class="mx-auto max-w-4xl px-5 py-8">
-    <h2 class="vqeg-section-title">VQEG mission</h2>
+    <h2 class="vqeg-section-title">{home.missionHeading}</h2>
     <div class="space-y-5 text-lg leading-8 text-slate-700">
-      <p>
-        The Video Quality Experts Group was first grounded in subjective methodology and objective tool development and
-        verification for video quality assessment, helping move the industry forward through standardization and
-        implementation.
-      </p>
-      <p>
-        As multimedia has become pervasive across devices and distribution paths have expanded from broadcast to
-        cellular networks, VQEG’s work has expanded from visual quality to Quality of Experience (QoE).
-      </p>
-      <p>
-        VQEG advances methods and tools for new technologies by bringing qualitative and quantitative approaches
-        together, enabling unprecedented collaboration and execution.
-      </p>
+      {home.mission.map((paragraph) => (
+        <p>{paragraph}</p>
+      ))}
     </div>
   </section>
 </VqegLayout>

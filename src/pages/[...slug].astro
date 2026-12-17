@@ -1,6 +1,8 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ContentPage from '~/components/vqeg/ContentPage.astro';
+import MeetingsIntro from '~/components/vqeg/MeetingsIntro.astro';
+import QualinetIntro from '~/components/vqeg/QualinetIntro.astro';
 import VqegLayout from '~/layouts/VqegLayout.astro';
 
 export async function getStaticPaths() {
@@ -14,6 +16,8 @@ const { Content } = await render(page);
 
 <VqegLayout title={page.data.title}>
   <ContentPage title={page.data.title}>
+    {page.id === 'meetings' && <MeetingsIntro />}
+    {page.id === 'projects/qualinet-vqeg' && <QualinetIntro />}
     <Content />
   </ContentPage>
 </VqegLayout>

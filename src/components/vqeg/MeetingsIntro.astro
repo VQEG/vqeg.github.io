@@ -1,0 +1,15 @@
+---
+import { Content as Intro } from '~/data/sections/meeting-intro.md';
+import { Content as Venues } from '~/data/sections/meeting-venues.md';
+import { Content as Details } from '~/data/sections/meeting-details.md';
+import MeetingCallout from './MeetingCallout.astro';
+import MeetingHero from './MeetingHero.astro';
+---
+
+<MeetingHero>
+  <Intro />
+</MeetingHero>
+<MeetingCallout>
+  <Venues slot="venues" />
+  <Details />
+</MeetingCallout>

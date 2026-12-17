@@ -1,0 +1,65 @@
+{
+  "title": "VQEG — Video Quality Experts Group",
+  "organization": "Video Quality Experts Group",
+  "headline": "VQEG brings international experts together",
+  "intro": "VQEG provides a forum, via email lists and face-to-face meetings, for video quality assessment experts to exchange information and work together on common goals.",
+  "projectsLabel": "Explore VQEG projects",
+  "imageAlt": "VQEG members collaborating",
+  "partnersHeading": "Who we work with",
+  "venuesHeading": "Meeting venues",
+  "venuesIntro": "Meetings shift from country to country.",
+  "callsHeading": "Upcoming conference calls",
+  "visionHeading": "VQEG vision",
+  "missionHeading": "VQEG mission",
+  "partners": [
+    "Industry",
+    "Academia",
+    "Government organizations",
+    "International Telecommunication Union (ITU)",
+    "Other standards-developing organizations"
+  ],
+  "links": [
+    {
+      "label": "Email reflectors",
+      "url": "/email-reflectors"
+    },
+    {
+      "label": "Open meetings",
+      "url": "/meetings"
+    },
+    {
+      "label": "VQEG on LinkedIn",
+      "url": "https://www.linkedin.com/company/vqeg-video-quality-experts-group/"
+    }
+  ],
+  "vision": [
+    {
+      "title": "Collaborate",
+      "image": "/media/p0cliijw/collaborate.png",
+      "items": [
+        "Leverage resources from multiple organizations",
+        "Combine individual research efforts into general solutions"
+      ]
+    },
+    {
+      "title": "Connect",
+      "image": "/media/xauonbcj/connect-img.jpg",
+      "items": ["Convey industry needs to academic researchers", "Promote communication among researchers"]
+    },
+    {
+      "title": "Achieve",
+      "image": "/media/n0wphzxp/achieve-image.jpg",
+      "items": [
+        "Develop new and improved methods",
+        "Prove method validity",
+        "Analyze cutting-edge technologies' impact on perceived quality",
+        "Drive new and improved international standards"
+      ]
+    }
+  ],
+  "mission": [
+    "The Video Quality Experts Group was first grounded in subjective methodology and objective tool development and verification for video quality assessment, helping move the industry forward through standardization and implementation.",
+    "As multimedia has become pervasive across devices and distribution paths have expanded from broadcast to cellular networks, VQEG’s work has expanded from visual quality to Quality of Experience (QoE).",
+    "VQEG advances methods and tools for new technologies by bringing qualitative and quantitative approaches together, enabling unprecedented collaboration and execution."
+  ]
+}
