@@ -3,7 +3,9 @@ node_modules/
 public/media/
 src/data/page/
 
-# Sveltia formats JSON arrays and Markdown link titles differently.
+# Sveltia controls formatting for these editable content files.
 src/data/home.json
 src/data/calls.json
 src/data/meetings/
+src/data/sections/meeting-intro.md
+src/data/sections/meeting-details.md
