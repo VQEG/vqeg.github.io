@@ -9,7 +9,10 @@ Open [Projects in Sveltia](https://vqeg.github.io/admin/#/collections/projects) 
 - Use the short link label for an acronym and the expanded name for its meaning. If you leave both blank, the overview links the page title. Add a history note for closing dates or successor groups. Review the note when reactivating a project.
 - Use **Website pages → Projects overview** for section introductions and external links. Keep the `ProjectList` components in place. They list the individual projects automatically.
 
+When group leadership changes, ask a list owner to update the moderators in Postorius. Each co-chair moderates their own group’s list. See [[MailingLists]].
+
 Each project lives directly in `src/data/page/projects/`. The Hybrid project has an explicit `slug` to preserve its older nested address.
 
 [Development]: Development.md
 [Editing]: Editing.md
+[MailingLists]: MailingLists.md

@@ -14,6 +14,8 @@ Use [Sveltia CMS](https://vqeg.github.io/admin/) to edit website content and [Me
 
 An admin or chair sees links to the CMS. Following a link still requires CMS permissions. Do not give a host Editor access just to upload files. Sveltia's Viewer role allows reading and commenting. See [Sveltia users and roles](https://sveltiacms.app/docs/additions/users).
 
+Manage email roles separately in [Postorius](https://lists.vqeg.org/postorius/lists/). See [[MailingLists]] for group co-chairs and [[MeetingQuestions]] for hosts. Include both roles in your access review when someone leaves.
+
 ## Add or remove a person
 
 For a single event use [[Meetings]]. For a website editor, enable GitHub sign-in in Additions, enter their name and GitHub username and choose the appropriate role. To change it, open the user's menu and select **Edit User**.
@@ -41,3 +43,5 @@ Enable branch protection before allowing live writes. The [code owners file](../
 [Deployment]: Deployment.md
 [Meetings]: Meetings.md
 [Setup]: Setup.md
+[MailingLists]: MailingLists.md
+[MeetingQuestions]: MeetingQuestions.md

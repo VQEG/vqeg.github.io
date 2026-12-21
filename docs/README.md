@@ -18,6 +18,11 @@ For example, an editor adds the meeting date and assigns a host in Sveltia. Once
 | Upload, rename, replace or remove a document     | [[Files]]    | Meeting File Management                         |
 | Grant or revoke access                           | [[Access]]   | Meeting entry, repository or CMS administration |
 
+## Mailing lists
+
+- [[MailingLists]] explains how to choose a reflector, assign co-chair moderators and review held posts.
+- [[MeetingQuestions]] covers answering questions and handing over the inbox to the next meeting hosts.
+
 ## Site operations
 
 - [[Setup]] connects GitHub, Sveltia and Cloudflare.
@@ -38,3 +43,5 @@ A website edit goes through a pull request and a site build. Uploading an approv
 [Meetings]: Meetings.md
 [Projects]: Projects.md
 [Setup]: Setup.md
+[MailingLists]: MailingLists.md
+[MeetingQuestions]: MeetingQuestions.md

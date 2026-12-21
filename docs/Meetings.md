@@ -15,6 +15,8 @@ Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) 
 
 The homepage, Meetings and Qualinet pages use the same event dates. The first build after the last day moves the event to Past meetings. Keep its file in `src/data/meetings/` to retain the page URL and assignments.
 
+If the hosts will answer questions at [meetings@lists.vqeg.org](mailto:meetings@lists.vqeg.org), ask a list owner to update the roster before publishing the contact address. See [[MeetingQuestions]] for the handover.
+
 ## Give a host access
 
 Under **Venue and host → GitHub usernames for file management**, add each person's GitHub login without the `@`. Tell them that the assignment is public. Do not enter a password, token or private email address.
@@ -41,3 +43,4 @@ Use **Manage meeting files** below the archive folder to open the corresponding 
 [Archive]: Archive.md
 [Editing]: Editing.md
 [Files]: Files.md
+[MeetingQuestions]: MeetingQuestions.md
