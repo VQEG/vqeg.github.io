@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Meetings]] · [[Setup]] · [[Deployment]]
 
-Use [Sveltia CMS](https://vqeg.github.io/admin/) to edit website content and [Meeting File Management](Setup.md#testing-addresses) to publish documents. Both use GitHub to identify you. Each checks your permissions separately.
+Use [Sveltia CMS](https://vqeg.github.io/admin/) to edit website content and [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) to publish documents. Both use GitHub to identify you. Each checks your permissions separately.
 
 | Responsibility     | How to grant it                                                              | What it permits                                |
 | ------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------- |

@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Editing]] · [[Files]] · [[Access]]
 
-Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) to create the public listing or change its details. Choose **New** or open a previous meeting and select **⋮ → Duplicate** beside Save. Chairs and admins can also use **New meeting** or **Edit meeting details** in [Meeting File Management](Setup.md#testing-addresses) if they also have editor access.
+Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) to create the public listing or change its details. Choose **New** or open a previous meeting and select **⋮ → Duplicate** beside Save. Chairs and admins can also use **New meeting** or **Edit meeting details** in [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) if they also have editor access.
 
 ## Create or update an entry
 
@@ -29,7 +29,7 @@ fileManagerIds:
   octocat: 583231
 ```
 
-Send the host the link to [Meeting File Management](Setup.md#testing-addresses) once the meeting is published. A host can upload, replace, rename and delete files in this meeting's folder. They do not need CMS, repository or Cloudflare access. Check the list again when duplicating a meeting. Remove copied names unless those hosts should keep managing the new event.
+Send the host the link to [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) once the meeting is published. A host can upload, replace, rename and delete files in this meeting's folder. They do not need CMS, repository or Cloudflare access. Check the list again when duplicating a meeting. Remove copied names unless those hosts should keep managing the new event.
 
 To revoke access, remove the username and publish the change. Review the list again after the meeting. Assignments have no automatic end date. A person who is also a global chair or admin retains access through that role.
 

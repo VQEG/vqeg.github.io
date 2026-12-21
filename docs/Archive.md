@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Files]] · [[Meetings]] · [[Deployment]]
 
-Use [Meeting File Management](Setup.md#testing-addresses) for routine work. Use the manual workflow for publications, bulk transfers and meeting uploads before the dashboard goes live.
+Use [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) for routine work. Use the manual workflow for publications, bulk transfers and meeting uploads before the dashboard goes live.
 
 ## Storage and links
 

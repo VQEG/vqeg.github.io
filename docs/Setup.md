@@ -2,19 +2,17 @@
 
 [All guides](README.md) · [[Access]] · [[Development]] · [[Deployment]]
 
-Editors use [Sveltia CMS](https://vqeg.github.io/admin/), the content management system, to change what appears on the [VQEG website](https://vqeg.github.io/). Hosts use [Meeting File Management](Setup.md#testing-addresses) to publish documents for an existing meeting. Both tools use GitHub sign-in, but a host can upload slides without permission to edit the website.
+Editors use [Sveltia CMS](https://vqeg.github.io/admin/), the content management system, to change what appears on the [VQEG website](https://vqeg.github.io/). Hosts use [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) to publish documents for an existing meeting. Both tools use GitHub sign-in, but a host can upload slides without permission to edit the website.
 
 ## Testing addresses
 
-The [GitHub Pages preview](https://vqeg.github.io/) is online. The editor and meeting index links below will work after the first deployment of these changes. Choose **Stay on preview** if the preview offers to redirect you to the current website.
+The [GitHub Pages preview](https://vqeg.github.io/) is online. Choose **Stay on preview** if the preview offers to redirect you to the current website.
 
-**Meeting File Management is awaiting setup.** The VQEG account has no registered Workers subdomain yet. Until the dashboard is available, follow [[Archive]] for manual uploads. Once deployed, hosts can open the dashboard from the link supplied by a chair and editors can choose **Manage meeting files** in Sveltia.
-
-Use the following addresses for the trial. Replace `<account>` with the registered Workers subdomain and `<additions>` with the name assigned by the setup wizard. When both Workers are live, replace the dashboard links to this section with the verified sign-in URL.
+**Testing uses the real repository and public archive.** Complete the sign-in steps below before inviting editors and hosts. A merged edit updates the preview. Uploads and deletions affect the shared archive immediately, including files linked from other sites. Use a disposable document with a unique filename for tests. See [[Archive]] for manual uploads.
 
 - GitHub Pages serves the [public meeting pages](https://vqeg.github.io/meetings/), [website editor](https://vqeg.github.io/admin/) and [published meeting index](https://vqeg.github.io/meetings/archive.json). The index tells the file dashboard which GitHub accounts can manage each archive folder.
-- Sveltia Additions at `https://<additions>.<account>.workers.dev` handles editor sign-in and connects the editor to GitHub through a GitHub App. Users start in Sveltia. The Additions address goes in the editor configuration.
-- The archive Worker at `https://vqeg-meeting-archive.<account>.workers.dev/manage/` serves the file dashboard and lists files for the public website. Cloudflare R2 stores the documents. The [R2 development origin](https://pub-92a02ae455b849f6b7d7ef6ec43e58b9.r2.dev/) in `ARCHIVE_URL` serves individual files. Append the object path to download one.
+- Sveltia Additions at `https://sveltia-cms-additions.vqeg.workers.dev` handles editor sign-in and connects the editor to GitHub through a GitHub App. Users start in Sveltia. The Additions address goes in the editor configuration.
+- The archive Worker at `https://vqeg-meeting-archive.vqeg.workers.dev/manage/` serves the file dashboard and lists files for the public website. Cloudflare R2 stores the documents. The [R2 development origin](https://pub-92a02ae455b849f6b7d7ef6ec43e58b9.r2.dev/) in `ARCHIVE_URL` serves individual files. Append the object path to download one.
 
 ```mermaid
 flowchart TD
@@ -118,22 +116,23 @@ npx wrangler whoami
 npx wrangler r2 bucket info vqeg-meeting-files
 ```
 
-Choose separate HTTPS hostnames for the two Workers. To try them before the DNS switch, register a VQEG Workers subdomain under **Workers & Pages** in the [Cloudflare dashboard](https://dash.cloudflare.com/). For the file Worker set `workers_dev` to `true` in [wrangler.jsonc](../archive-worker/wrangler.jsonc) if using workers.dev. Otherwise keep it disabled and configure a custom domain. Keep preview URLs disabled.
+The VQEG account uses the `vqeg.workers.dev` subdomain. Verify it under **Workers & Pages** in the [Cloudflare dashboard](https://dash.cloudflare.com/). Keep `workers_dev` enabled for testing and preview URLs disabled in [wrangler.jsonc](../archive-worker/wrangler.jsonc).
 
 ## Connect Sveltia
 
-1. Follow the [Sveltia Additions setup wizard](https://sveltiacms.app/docs/additions/setup) to deploy Additions in the VQEG account. It needs no R2 permissions. Keep its admin secret in the team password manager.
-2. Replace the placeholder `backend.base_url` in [config.yml](../public/admin/config.yml) with the Additions HTTPS origin. Publish the change.
+1. The trial uses the [upstream Cloudflare template](https://github.com/sveltia/sveltia-cms-additions/tree/d08587b05fa2c06441ca33c96960228cea134d52/templates/cloudflare) with `@sveltia/cms-additions` 1.4.0, deployed manually via Wrangler. To reproduce it, follow the [Sveltia Additions setup wizard](https://sveltiacms.app/docs/additions/setup) to deploy Additions in the VQEG account. It needs no R2 permissions. Keep its admin secret in the team password manager.
+2. Check that `backend.base_url` in [config.yml](../public/admin/config.yml) matches the Additions HTTPS origin. Publish any change.
 3. Open [Sveltia CMS](https://vqeg.github.io/admin/), choose **Use Admin Secret** and create the first administrator. Register the GitHub App through the wizard and install it only on the website repository. Allow the website hostname.
 4. Enable GitHub sign-in under **Administration → Sign-In**. Add editors as described in [[Access]]. Verify that an editor can submit a draft for independent review and cannot bypass branch protection.
 
 ## Connect Meeting File Management
 
-1. In the VQEG organization's GitHub developer settings, [register an OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) dedicated to this dashboard. For testing, set the homepage to `https://vqeg-meeting-archive.<account>.workers.dev/manage/` and the callback to `https://vqeg-meeting-archive.<account>.workers.dev/manage/callback`. The app requests only public identity. Keep it separate from the Sveltia GitHub App.
-2. In [wrangler.jsonc](../archive-worker/wrangler.jsonc), add `GITHUB_CLIENT_ID` and `MEETINGS_URL` to `vars`. Use the OAuth client ID and the absolute URL of the published meeting index. Check that `ARCHIVE_URL` points to the same public bucket origin used by Astro. Keep the R2 binding named `ARCHIVE`.
-3. Store the OAuth client secret and an independent, randomly generated session secret as [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Use at least 32 random bytes for the session secret. Generate it in a password manager and paste it at the prompt. Never put these values in Git, Pages variables or a public CMS file.
+1. In the VQEG organization's GitHub developer settings, [register an OAuth app](https://docs.github.com/en/apps/oauth-apps/building-oauth-apps/creating-an-oauth-app) dedicated to this dashboard. For testing, set the homepage to `https://vqeg-meeting-archive.vqeg.workers.dev/manage/` and the callback to `https://vqeg-meeting-archive.vqeg.workers.dev/manage/callback`. The app requests only public identity. Keep it separate from the Sveltia GitHub App.
+2. Check `MEETINGS_URL` in [wrangler.jsonc](../archive-worker/wrangler.jsonc). Use the absolute URL of the published meeting index. Check that `ARCHIVE_URL` points to the same public bucket origin used by Astro. Keep the R2 binding named `ARCHIVE`.
+3. Store the OAuth client ID, client secret and an independent, randomly generated session secret as [Worker secrets](https://developers.cloudflare.com/workers/configuration/secrets/). Use at least 32 random bytes for the session secret. Generate it in a password manager and paste it at the prompt. Never put these values in Git, Pages variables or a public CMS file.
 
 ```sh
+npx wrangler secret put GITHUB_CLIENT_ID -c archive-worker/wrangler.jsonc
 npx wrangler secret put GITHUB_CLIENT_SECRET -c archive-worker/wrangler.jsonc
 npx wrangler secret put SESSION_SECRET -c archive-worker/wrangler.jsonc
 ```

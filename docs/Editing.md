@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Projects]] · [[Meetings]] · [[Development]]
 
-Open [Sveltia CMS](https://vqeg.github.io/admin/), the website’s content management system, and sign in with GitHub. You need an editor account. See [[Access]] if you need an invitation. To upload slides, go straight to [Meeting File Management](Setup.md#testing-addresses) and follow [[Files]].
+Open [Sveltia CMS](https://vqeg.github.io/admin/), the website’s content management system, and sign in with GitHub. You need an editor account. See [[Access]] if you need an invitation. To upload slides, go straight to [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) and follow [[Files]].
 
 1. Choose a collection, which is a group of similar pages or entries. Open the entry you want to change, edit the fields and save a draft.
 2. Open the proposed change under GitHub [pull requests](https://github.com/VQEG/vqeg.github.io/pulls). Check the text and the settings at the top of the file, called frontmatter.

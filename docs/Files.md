@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Meetings]] · [[Access]] · [[Archive]]
 
-Open [Meeting File Management](Setup.md#testing-addresses), or choose **Manage meeting files** in Sveltia. Sign in with the GitHub account the chair assigned. The file dashboard and Sveltia have separate sign-ins.
+Open [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/), or choose **Manage meeting files** in Sveltia. Sign in with the GitHub account the chair assigned. The file dashboard and Sveltia have separate sign-ins.
 
 ## Publish a document
 
