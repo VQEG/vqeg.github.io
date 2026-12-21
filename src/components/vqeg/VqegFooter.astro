@@ -1,8 +1,17 @@
+---
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const archiveApi = import.meta.env.PUBLIC_ARCHIVE_API;
+---
+
 <footer class="mt-16 bg-vqeg-blue-dark text-slate-200">
-  <div class="mx-auto max-w-6xl px-5 py-10 text-sm leading-7">
+  <div class="mx-auto flex max-w-6xl flex-col gap-5 px-5 py-10 text-sm leading-7 md:flex-row md:justify-between md:gap-10">
     <p>
       VQEG is co-chaired by <a href="mailto:ikatsavounidis@meta.com">Ioannis Katsavounidis</a>, Meta, and&nbsp;
       <a href="mailto:kjell.brunnstrom@ri.se">Kjell Brunnström</a>, RISE Research Institutes of Sweden.
     </p>
+    <nav aria-label="Administration" class="flex shrink-0 flex-col items-end gap-2 text-right md:gap-0">
+      <a href={`${base}/admin/`}>Site Administration</a>
+      {archiveApi && <a href={new URL('/manage/', archiveApi)}>Meeting File Management</a>}
+    </nav>
   </div>
 </footer>
