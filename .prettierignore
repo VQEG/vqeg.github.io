@@ -2,3 +2,8 @@ dist/
 node_modules/
 public/media/
 src/data/page/
+
+# Sveltia formats JSON arrays and Markdown link titles differently.
+src/data/home.json
+src/data/calls.json
+src/data/meetings/

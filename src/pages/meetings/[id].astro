@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import MeetingFiles from '~/components/vqeg/MeetingFiles.astro';
+import ContentPage from '~/components/vqeg/ContentPage.astro';
+import VqegLayout from '~/layouts/VqegLayout.astro';
+import { meetingDates } from '~/data/meeting';
+
+export async function getStaticPaths() {
+  return (await getCollection('meeting')).map((meeting) => ({ params: { id: meeting.id }, props: { meeting } }));
+}
+
+const { meeting } = Astro.props;
+const { data } = meeting;
+const { Content } = await render(meeting);
+
+const past = data.end < new Date().toISOString().slice(0, 10);
+const links = [
+  ['Registration', data.registration],
+  ['Presentations and discussions', data.submissions],
+  ['Schedule', data.schedule],
+  ['Minutes', data.minutes],
+] as const;
+---
+
+<VqegLayout title={data.title}>
+  <ContentPage title={data.title}>
+    <p>
+      <strong>{meetingDates(data.start, data.end)}</strong> · {data.format}
+      {data.location && ` · ${data.location}`}
+    </p>
+    {data.host && (
+      <p>
+        Hosted by {data.host}
+        {data.address && ` at ${data.address}`}.
+      </p>
+    )}
+    {!data.host && data.address && <p>{data.address}</p>}
+    {data.organizer && <p>Meeting host: {data.organizer}</p>}
+    <p>
+      Send meeting questions to <a href={`mailto:${data.contact}`}>{data.contact}</a>.
+    </p>
+    <h2>Meeting links</h2>
+    <ul>
+      {links.map(([label, url]) =>
+        url ? (
+          <li>
+            <a href={url}>{label}</a>
+          </li>
+        ) : (
+          !past && <li>{label} — coming soon</li>
+        )
+      )}
+      <li>
+        <a href="#documents">Meeting files</a>
+      </li>
+    </ul>
+    <MeetingFiles folder={data.archiveFolder} />
+    <Content />
+    <p>
+      Start each file name with <code>VQEG_&lt;group&gt;_{data.start.slice(0, 4)}_&lt;id&gt;_</code>. Use your working
+      group and the ID assigned to your presentation or discussion.
+    </p>
+  </ContentPage>
+</VqegLayout>

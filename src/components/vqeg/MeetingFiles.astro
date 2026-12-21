@@ -1,0 +1,38 @@
+---
+import { getEntry } from 'astro:content';
+import { archiveFileUrl, archiveKey } from '~/remark/rewrite-archive-urls.mjs';
+interface Props {
+  folder: string;
+}
+const { folder } = Astro.props;
+const archive = await getEntry('page', 'meetings');
+const archiveUrl = process.env.ARCHIVE_URL || 'https://pub-92a02ae455b849f6b7d7ef6ec43e58b9.r2.dev';
+const files = Array.from((archive?.body ?? '').matchAll(/\]\((archive:meetings\/[^)]+)\)/g), (match) =>
+  archiveKey(match[1])
+).filter((key) => key.startsWith(`meetings/${folder}/`));
+---
+
+<section id="documents" data-folder={folder} data-api={import.meta.env.PUBLIC_ARCHIVE_API}>
+  <h2>Meeting documents</h2>
+  <div data-list>
+    {files.length ? (
+      <ul>
+        {files.map((key) => (
+          <li>
+            <a href={archiveFileUrl(archiveUrl, key)}>{key.split('/').pop()}</a>
+          </li>
+        ))}
+      </ul>
+    ) : (
+      <p>No files listed yet.</p>
+    )}
+  </div>
+  <a href={`${import.meta.env.BASE_URL.replace(/\/$/, '')}/meetings#meeting-files`}>All meeting files</a>
+</section>
+<script>
+  import { refreshFiles } from '~/data/refreshFiles';
+  const section = document.querySelector<HTMLElement>('#documents');
+  if (section?.dataset.api && section.dataset.folder) {
+    void refreshFiles(section, section.dataset.api, section.dataset.folder);
+  }
+</script>

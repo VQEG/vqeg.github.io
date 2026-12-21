@@ -1,6 +1,7 @@
 ---
+import { getCollection } from 'astro:content';
 import { Content as Intro } from '~/data/sections/meeting-intro.md';
-import { Content as Venues } from '~/data/sections/meeting-venues.md';
+import UpcomingCalls from './UpcomingCalls.astro';
 import { Content as Details } from '~/data/sections/meeting-details.md';
 import MeetingCallout from './MeetingCallout.astro';
 import MeetingHero from './MeetingHero.astro';
@@ -10,6 +11,51 @@ import MeetingHero from './MeetingHero.astro';
   <Intro />
 </MeetingHero>
 <MeetingCallout>
-  <Venues slot="venues" />
+  <UpcomingCalls slot="venues" meetingsOnly />
   <Details />
 </MeetingCallout>
+
+<div
+  id="meeting-archive"
+  hidden
+  data-api={import.meta.env.PUBLIC_ARCHIVE_API}
+  data-folders={JSON.stringify((await getCollection('meeting')).map((m) => m.data.archiveFolder))}
+></div>
+<script>
+  import { refreshFiles } from '~/data/refreshFiles';
+  const config = document.querySelector<HTMLElement>('#meeting-archive');
+  const heading = document.getElementById('meeting-files');
+  if (config && heading) {
+    const api = config.dataset.api;
+    const groups = Array.from(document.querySelectorAll<HTMLDetailsElement>('details.vqeg-archive-accordion'));
+    const name = (group: HTMLDetailsElement) => group.querySelector('summary')?.textContent?.trim() ?? '';
+    for (const folder of JSON.parse(config.dataset.folders ?? '[]') as string[]) {
+      let group = groups.find((g) => name(g) === folder);
+      if (!group) {
+        group = document.createElement('details');
+        group.className = 'vqeg-archive-accordion';
+        const summary = document.createElement('summary');
+        summary.textContent = folder;
+        const empty = document.createElement('p');
+        empty.dataset.list = '';
+        empty.textContent = 'No files listed yet.';
+        group.append(summary, empty);
+        const index = groups.findIndex((g) => name(g) < folder);
+        if (index < 0) {
+          (groups.at(-1) ?? heading).after(group);
+          groups.push(group);
+        } else {
+          groups[index].before(group);
+          groups.splice(index, 0, group);
+        }
+      }
+    }
+    for (const target of groups) {
+      const folder = name(target);
+      if (api)
+        target.addEventListener('toggle', () => {
+          if (target.open) void refreshFiles(target, api, folder);
+        });
+    }
+  }
+</script>

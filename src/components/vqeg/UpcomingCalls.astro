@@ -1,0 +1,52 @@
+---
+import { getCollection } from 'astro:content';
+import { callSchema, meetingDates } from '~/data/meeting';
+import { calls } from '~/data/calls.json';
+
+const { meetingsOnly = false } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const meetings = (await getCollection('meeting')).map(({ id, data }) => ({
+  ...data,
+  url: `${base}/meetings/${id}`,
+  details: [data.location, data.host && `hosted by ${data.host}`].filter(Boolean).join(', '),
+}));
+const upcoming = meetings.filter((m) => m.end >= today);
+const past = meetings.filter((m) => m.end < today).sort((a, b) => b.start.localeCompare(a.start));
+const events = [
+  ...upcoming,
+  ...(meetingsOnly
+    ? []
+    : callSchema
+        .array()
+        .parse(calls)
+        .filter((c) => c.date >= today)
+        .map((c) => ({ ...c, start: c.date, end: c.date, details: '' }))),
+].sort((a, b) => a.start.localeCompare(b.start));
+---
+
+{meetingsOnly && <h2 id="future-meeting-venues">Future Meeting Venues</h2>}
+{events.length ? (
+  <ul>
+    {events.map((event) => (
+      <li>
+        {meetingDates(event.start, event.end)}, <a href={event.url}>{event.title}</a>
+        {event.details && `, ${event.details}`}
+      </li>
+    ))}
+  </ul>
+) : (
+  <p>Dates to be announced.</p>
+)}
+{meetingsOnly && past.length > 0 && (
+  <>
+    <h3>Past meetings</h3>
+    <ul>
+      {past.map((m) => (
+        <li>
+          {meetingDates(m.start, m.end)}, <a href={m.url}>{m.title}</a>
+        </li>
+      ))}
+    </ul>
+  </>
+)}

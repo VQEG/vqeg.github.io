@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Meeting File Management · VQEG</title>
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        background: #f4f6f9;
+        color: #142e47;
+        font:
+          16px/1.5 system-ui,
+          sans-serif;
+      }
+      header {
+        background: #102e48;
+        color: white;
+        border-bottom: 4px solid #d63e04;
+        padding: 1rem 5%;
+        font-weight: 600;
+      }
+      header strong {
+        letter-spacing: 0.08em;
+        margin-right: 1rem;
+      }
+      main {
+        width: min(94%, 1280px);
+        margin: 2rem auto;
+      }
+      h1,
+      h2 {
+        line-height: 1.2;
+        margin: 0.5rem 0;
+      }
+      h2 {
+        font-size: 1.25rem;
+      }
+      fieldset {
+        border: 1px solid #d4dfeb;
+        background: white;
+        padding: clamp(1rem, 3vw, 2rem);
+        border-radius: 12px;
+        min-width: 0;
+        margin: 0;
+      }
+      button,
+      input {
+        font: inherit;
+        padding: 0.55rem 0.85rem;
+        border: 1px solid #acbcc9;
+        border-radius: 6px;
+        color: inherit;
+        background: white;
+      }
+      input {
+        width: 100%;
+        margin: 0.5rem 0;
+      }
+      button {
+        cursor: pointer;
+        font-weight: 600;
+        font-size: 0.92rem;
+      }
+      button:hover {
+        background: #eef5fa;
+      }
+      button:disabled {
+        opacity: 0.55;
+      }
+      #drop {
+        border: 2px dashed #7e9ab4;
+        border-radius: 10px;
+        padding: 2rem 1rem;
+        text-align: center;
+        background: #f6fafc;
+        margin: 1rem 0;
+      }
+      #drop.active {
+        background: #d6ebfb;
+      }
+      .primary {
+        color: white;
+        background: #155780;
+        border-color: #155780;
+      }
+      .primary:hover {
+        background: #123d5b;
+      }
+      small,
+      code {
+        display: block;
+        color: #475f73;
+        overflow-wrap: anywhere;
+      }
+      .row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.45rem;
+        align-items: center;
+        padding: 1rem 0;
+        border-top: 1px solid #dae2eb;
+      }
+      .row > div {
+        flex: 1 1 270px;
+        min-width: 0;
+        overflow-wrap: anywhere;
+      }
+      a {
+        color: #145c94;
+      }
+      .danger {
+        color: #a72917;
+      }
+      [role='status'] {
+        font-weight: 600;
+        white-space: pre-line;
+      }
+      #demo {
+        background: #ffefd7;
+        padding: 0.75rem 1rem;
+        border-radius: 6px;
+      }
+      dialog {
+        border: 1px solid #acbcc9;
+        border-radius: 12px;
+        padding: 1.5rem;
+        color: inherit;
+        width: min(92%, 460px);
+      }
+      dialog::backdrop {
+        background: #102e4877;
+      }
+      .row[hidden] {
+        display: none;
+      }
+      .heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        flex-wrap: wrap;
+      }
+      .editor-link {
+        padding: 0.52rem 0.85rem;
+        border: 1px solid #acbcc9;
+        border-radius: 6px;
+        white-space: nowrap;
+        font-size: 0.92rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .editor-link:not(.primary):hover {
+        background: #eef5fa;
+      }
+      .actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 0.6rem;
+        margin-top: 1rem;
+      }
+      #workspace:not([hidden]) {
+        display: grid;
+        grid-template-columns: minmax(240px, 26%) minmax(0, 1fr);
+        gap: 1.25rem;
+        align-items: start;
+      }
+      aside {
+        position: sticky;
+        top: 1rem;
+        background: white;
+        border: 1px solid #d4dfeb;
+        border-radius: 12px;
+        padding: 1rem;
+      }
+      #meetings {
+        overflow-y: auto;
+        max-height: min(65vh, calc(100dvh - 11rem));
+        scrollbar-gutter: stable;
+      }
+      #meetings button {
+        display: block;
+        width: 100%;
+        border: 0;
+        text-align: left;
+        overflow-wrap: anywhere;
+        line-height: 1.35;
+        padding: 0.65rem 0.75rem;
+        margin: 0.15rem 0;
+      }
+      #meetings button[hidden] {
+        display: none;
+      }
+      #meetings button[aria-current] {
+        background: #e5f1fb;
+        color: #113e65;
+      }
+      #meetings small {
+        font-weight: 500;
+        margin-bottom: 0.18rem;
+      }
+      #meetingCount {
+        font-size: 0.9rem;
+        font-weight: 500;
+        color: #475f73;
+      }
+      #selected {
+        margin-top: 0;
+      }
+      @media (max-width: 760px) {
+        #workspace:not([hidden]) {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        aside {
+          position: static;
+        }
+        #meetings {
+          max-height: 12rem;
+        }
+        main {
+          margin: 1rem auto;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="heading">
+      <span><strong>VQEG</strong> Meeting archive</span>
+      <form method="post" action="/manage/logout" id="logout" hidden>
+        <span id="username"></span> <button type="submit" class="primary">Sign out</button>
+      </form>
+    </header>
+    <main>
+      <div class="heading">
+        <h1>Meeting File Management</h1>
+        <a class="editor-link primary" hidden id="newMeeting" target="_blank" rel="noopener">New meeting</a>
+      </div>
+      <p id="demo" hidden>Demo only. Changes stay in this tab and disappear on reload. Use sample documents.</p>
+      <p id="status" role="status">Loading your meetings…</p>
+      <div id="workspace" hidden>
+        <aside>
+          <h2>Meetings <span id="meetingCount"></span></h2>
+          <input
+            type="search"
+            id="findMeeting"
+            placeholder="Find a meeting or year"
+            aria-label="Find a meeting or year"
+          />
+          <nav id="meetings" aria-label="Meetings, newest first"></nav>
+          <p id="noMatch" hidden>No matching meetings.</p>
+        </aside>
+        <fieldset disabled id="controls">
+          <div class="heading">
+            <h2 id="selected"></h2>
+            <a class="editor-link" id="editMeeting" hidden target="_blank" rel="noopener">Edit meeting details</a>
+          </div>
+          <code id="folder"></code>
+          <div id="drop">
+            <input type="file" id="pick" multiple hidden />
+            <button class="primary" id="upload">Choose files</button>
+            <p>or drop files here to publish them</p>
+            <small>Published files are public. Check permission before uploading. Maximum 100 MiB per file.</small>
+          </div>
+          <h2>Published files</h2>
+          <input type="search" id="search" placeholder="Filter by filename" aria-label="Filter by filename" />
+          <small id="count"></small>
+          <p id="empty">No files published yet.</p>
+          <div id="list"></div>
+          <button id="refresh">Refresh list</button>
+        </fieldset>
+      </div>
+    </main>
+    <dialog id="rename" aria-labelledby="rename-title">
+      <form method="dialog" id="renameForm">
+        <h2 id="rename-title">Rename file</h2>
+        <p>The contents stay the same. The public URL changes and the old link will stop working.</p>
+        <label for="stem">New filename <strong id="extension"></strong></label>
+        <input id="stem" required maxlength="200" autocomplete="off" />
+        <div class="actions">
+          <button type="button" id="cancel">Cancel</button>
+          <button class="primary" type="submit">Rename file</button>
+        </div>
+      </form>
+    </dialog>
+    <script>
+      const $ = (id) => document.getElementById(id);
+      async function api(path, options = {}) {
+        const response = await fetch('/manage/' + path, options);
+        if (!response.ok) throw Error((await response.text()).slice(0, 200));
+        return response.status === 204 ? null : response.json();
+      }
+      let currentFolder;
+      let cms;
+      const endpoint = () => 'files/' + encodeURIComponent(currentFolder);
+      function button(label, action) {
+        const el = document.createElement('button');
+        el.textContent = label;
+        el.onclick = action;
+        return el;
+      }
+      async function run(action) {
+        if ($('controls').disabled) return;
+        $('controls').disabled = true;
+        $('meetings').inert = true;
+        $('status').textContent = 'Working…';
+        try {
+          $('status').textContent = (await action()) || '';
+        } catch (err) {
+          $('status').textContent = err.message;
+        } finally {
+          $('meetings').inert = false;
+          $('controls').disabled = false;
+        }
+      }
+      function filter() {
+        const rows = Array.from($('list').children);
+        const query = $('search').value.toLowerCase().trim();
+        for (const row of rows) row.hidden = !row.querySelector('a').textContent.toLowerCase().includes(query);
+        $('count').textContent = rows.length
+          ? rows.filter((row) => !row.hidden).length + ' of ' + rows.length + ' files'
+          : '';
+      }
+      $('search').oninput = filter;
+      $('cancel').onclick = () => $('rename').close();
+      function renameFile(file) {
+        const index = file.name.lastIndexOf('.');
+        const extension = file.name.slice(index);
+        const stem = $('stem');
+        $('extension').textContent = extension;
+        stem.value = file.name.slice(0, index);
+        stem.setCustomValidity('');
+        stem.oninput = () => stem.setCustomValidity('');
+        $('renameForm').onsubmit = (e) => {
+          e.preventDefault();
+          const name = stem.value.trim() + extension;
+          if (!stem.value.trim() || name.startsWith('.') || /[\/\\]/.test(name) || name === file.name) {
+            stem.setCustomValidity('Enter a different name without slashes or a leading dot.');
+            stem.reportValidity();
+            return;
+          }
+          $('rename').close();
+          run(async () => {
+            await api(endpoint() + '/' + encodeURIComponent(file.name), {
+              method: 'PATCH',
+              headers: { 'Content-Type': 'application/json', 'If-Match': file.etag },
+              body: JSON.stringify({ name }),
+            });
+            $('search').value = '';
+            await refresh();
+            return 'Renamed to ' + name + '. Use Copy URL to share the new link.';
+          });
+        };
+        $('rename').showModal();
+        stem.select();
+      }
+      async function refresh() {
+        $('folder').textContent = 'meetings/' + currentFolder + '/';
+        $('list').replaceChildren();
+        $('empty').hidden = true;
+        const files = await api(endpoint());
+        $('empty').hidden = !!files.length;
+        for (const file of files) {
+          const row = document.createElement('div');
+          row.className = 'row';
+          const info = document.createElement('div');
+          const link = document.createElement('a');
+          link.textContent = file.name;
+          link.href = file.url;
+          link.target = '_blank';
+          link.rel = 'noopener';
+          const size = document.createElement('small');
+          size.textContent = (file.size / 1048576).toFixed(2) + ' MiB';
+          info.append(link, size);
+          const copy = button('Copy URL', () =>
+            run(async () => {
+              await navigator.clipboard.writeText(file.url);
+              return 'URL copied.';
+            })
+          );
+          const replace = button('Replace', () => {
+            const picker = document.createElement('input');
+            picker.type = 'file';
+            picker.onchange = () => {
+              if (
+                picker.files.length &&
+                confirm('Replace ' + file.name + ' with ' + picker.files[0].name + '? The URL stays the same.')
+              )
+                send(picker.files, file);
+            };
+            picker.click();
+          });
+          const remove = button('Delete', () => {
+            if (confirm('Permanently delete ' + file.name + ' from ' + currentFolder + '?'))
+              run(async () => {
+                await api(endpoint() + '/' + encodeURIComponent(file.name), {
+                  method: 'DELETE',
+                  headers: { 'If-Match': file.etag },
+                });
+                await refresh();
+                return 'Deleted ' + file.name;
+              });
+          });
+          remove.className = 'danger';
+          row.append(
+            info,
+            copy,
+            button('Rename', () => renameFile(file)),
+            replace,
+            remove
+          );
+          $('list').append(row);
+        }
+        filter();
+      }
+      function send(files, replace) {
+        const chosen = Array.from(files);
+        if (!chosen.length) return;
+        run(async () => {
+          const results = [];
+          for (const file of chosen) {
+            const name = replace?.name || file.name;
+            $('status').textContent = 'Uploading ' + name + '…';
+            try {
+              if (!file.size || file.size > 104857600) throw Error('Choose a non-empty file up to 100 MiB.');
+              if (replace && name.split('.').pop().toLowerCase() !== file.name.split('.').pop().toLowerCase())
+                throw Error('Choose a file of the same type.');
+              await api(endpoint() + '/' + encodeURIComponent(name), {
+                method: 'PUT',
+                body: file,
+                headers: replace ? { 'If-Match': replace.etag } : {},
+              });
+              results.push('Published ' + name);
+            } catch (e) {
+              results.push(name + ' — ' + e.message);
+            }
+          }
+          await refresh();
+          return results.join('\n');
+        });
+      }
+      function showMeeting(meeting, item, date) {
+        if ($('controls').disabled || currentFolder === meeting.archiveFolder) return;
+        currentFolder = meeting.archiveFolder;
+        const edit = $('editMeeting');
+        edit.hidden = !(cms && meeting.entry);
+        if (!edit.hidden) edit.href = cms + 'entries/' + encodeURIComponent(meeting.entry);
+        else edit.removeAttribute('href');
+        const url = new URL(location.href);
+        url.searchParams.delete('new');
+        if (meeting.entry) url.searchParams.set('entry', meeting.entry);
+        else url.searchParams.delete('entry');
+        history.replaceState(null, '', url);
+        $('meetings').querySelector('[aria-current]')?.removeAttribute('aria-current');
+        item.setAttribute('aria-current', 'true');
+        $('controls').hidden = false;
+        $('selected').textContent = meeting.title + ' · ' + date;
+        $('search').value = '';
+        $('count').textContent = '';
+        return run(refresh);
+      }
+      function addMeeting(meeting) {
+        const full = meeting.start.length === 10;
+        const date = new Date(meeting.start).toLocaleDateString('en-GB', {
+          timeZone: 'UTC',
+          month: 'long',
+          year: 'numeric',
+          day: full ? 'numeric' : undefined,
+        });
+        const item = button('', () => showMeeting(meeting, item, date));
+        const when = document.createElement('small');
+        when.textContent = date;
+        item.append(when, meeting.title);
+        item.dataset.search = [meeting.title, date, meeting.archiveFolder, meeting.start].join(' ').toLowerCase();
+        $('meetings').append(item);
+      }
+      $('findMeeting').oninput = () => {
+        const query = $('findMeeting').value.toLowerCase().trim();
+        for (const item of $('meetings').children) item.hidden = !item.dataset.search.includes(query);
+        $('noMatch').hidden = !!$('meetings').querySelector('button:not([hidden])');
+      };
+      $('refresh').onclick = () => run(refresh);
+      $('upload').onclick = () => $('pick').click();
+      $('pick').onchange = () => {
+        send($('pick').files);
+        $('pick').value = '';
+      };
+      $('drop').ondragover = (e) => {
+        e.preventDefault();
+        $('drop').classList.add('active');
+      };
+      $('drop').ondragleave = () => $('drop').classList.remove('active');
+      $('drop').ondrop = (e) => {
+        e.preventDefault();
+        $('drop').classList.remove('active');
+        send(e.dataTransfer.files);
+      };
+      async function init() {
+        try {
+          const { meetings, editor, username } = await api('meetings');
+          if (username) {
+            $('username').textContent = '@' + username;
+            $('logout').hidden = false;
+          }
+          if (editor) {
+            cms = editor + '#/collections/meetings/';
+            $('newMeeting').href = cms + 'new';
+            $('newMeeting').hidden = false;
+          }
+          meetings.sort((a, b) => b.start.localeCompare(a.start));
+          meetings.forEach(addMeeting);
+          $('meetingCount').textContent = meetings.length;
+          if (!meetings.length) {
+            $('status').textContent = 'No meetings assigned.';
+            return;
+          }
+          $('workspace').hidden = false;
+          $('controls').disabled = false;
+          const params = new URLSearchParams(location.search);
+          if (params.has('new')) {
+            $('controls').hidden = true;
+            $('status').textContent =
+              'Publish the new meeting in Sveltia first. It will appear here after the website rebuilds. You can also select an existing meeting.';
+            return;
+          }
+          const entry = params.get('entry');
+          const index = entry ? meetings.findIndex((m) => m.entry === entry) : 0;
+          if (index < 0) {
+            $('controls').hidden = true;
+            $('status').textContent =
+              'This meeting is not published or assigned to you yet. Select an available meeting.';
+            return;
+          }
+          const initial = $('meetings').children[index];
+          initial.click();
+          if (index > 0) $('meetings').scrollTop = initial.offsetTop - $('meetings').firstElementChild.offsetTop;
+        } catch (e) {
+          $('status').textContent = e.message;
+        }
+      }
+      init();
+    </script>
+  </body>
+</html>

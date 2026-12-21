@@ -1,0 +1,402 @@
+# yaml-language-server: $schema=https://unpkg.com/@sveltia/cms@5.15.0/schema/sveltia-cms.json
+app_title: VQEG website editor
+backend:
+  name: github
+  repo: VQEG/vqeg.github.io
+  branch: master
+  auth_type: additions
+  # Local trial only. Replace with the verified VQEG Additions Worker URL before rollout.
+  base_url: https://auth.vqeg.invalid
+
+publish_mode: editorial_workflow
+output:
+  yaml:
+    quote: double
+media_folder: public/media
+public_folder: /media
+asset_library:
+  readonly: true
+
+collections:
+  - name: meetings
+    label: Meetings
+    label_singular: Meeting
+    folder: src/data/meetings
+    create: true
+    extension: md
+    format: frontmatter
+    slug: '{{start}}-{{slug}}'
+    summary: '{{start}} · {{title}}'
+    field_groups:
+      - name: meeting
+        label: Meeting
+        fields:
+          - name: title
+            label: Meeting title
+            widget: string
+            required: true
+          - name: start
+            label: First day
+            widget: datetime
+            time_format: false
+            format: YYYY-MM-DD
+            date_format: DD MMM YYYY
+          - name: end
+            label: Last day
+            widget: datetime
+            time_format: false
+            format: YYYY-MM-DD
+            date_format: DD MMM YYYY
+          - name: format
+            label: Format
+            widget: select
+            options:
+              - Online
+              - In person
+              - Hybrid
+          - name: archiveFolder
+            label: Archive folder
+            widget: string
+            unique: true
+            hint: Use a new folder for each meeting, for example 2027_05_ATT_USA. Keep it unchanged after publishing.\n[Manage meeting files](../meetings/#meeting-files)
+            pattern:
+              - '^[0-9]{4}_(0[1-9]|1[0-2])_[A-Za-z0-9_-]+$'
+              - Use YYYY_MM_Host_Location without spaces or slashes.
+          - name: source
+            widget: hidden
+      - name: venue
+        label: Venue and host
+        fields:
+          - name: location
+            label: City and country
+            widget: string
+            required: false
+          - name: host
+            label: Host organization
+            widget: string
+            required: false
+          - name: address
+            label: Venue address
+            widget: string
+            required: false
+          - name: organizer
+            label: Local organizer
+            widget: string
+            required: false
+          - name: fileManagers
+            label: GitHub usernames for file management
+            widget: list
+            required: false
+            hint: Public. Each account can upload, replace, rename and delete files for this meeting after publication. Check copied meetings carefully.
+            field:
+              name: login
+              label: GitHub username
+              widget: string
+              pattern: ['^[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$', 'Enter the GitHub username without @.']
+          - { name: fileManagerIds, widget: hidden }
+          - name: contact
+            label: Contact email
+            widget: string
+            required: true
+            default: meeting@lists.vqeg.org
+            pattern:
+              - ^[^@\s]+@[^@\s]+\.[^@\s]+$
+              - Enter an email address.
+      - name: registration
+        label: Registration and links
+        fields:
+          - name: registration
+            label: Participant registration
+            widget: string
+            required: false
+            pattern:
+              - ^https?://[^\s]+$
+              - Enter a complete web address.
+            hint: Leave unavailable links blank. Upcoming meetings show “coming soon”.
+          - name: submissions
+            label: Presentation submissions
+            widget: string
+            required: false
+            pattern:
+              - ^https?://[^\s]+$
+              - Enter a complete web address.
+          - name: schedule
+            label: Schedule
+            widget: string
+            required: false
+            pattern:
+              - ^https?://[^\s]+$
+              - Enter a complete web address.
+          - name: minutes
+            label: Minutes
+            widget: string
+            required: false
+            pattern:
+              - ^https?://[^\s]+$
+              - Enter a complete web address.
+      - name: instructions
+        label: Instructions
+        fields:
+          - name: body
+            label: Information for participants
+            widget: markdown
+            required: false
+            hint:
+              Include deadlines, travel information and presentation instructions. Dates, contact details and links appear
+              automatically.
+  - name: overview
+    label: Calls and meeting information
+    files:
+      - name: calls
+        label: Conference calls
+        file: src/data/calls.json
+        format: json
+        fields:
+          - name: calls
+            label: Conference calls
+            widget: list
+            collapsed: true
+            summary: '{{fields.date}} · {{fields.title}}'
+            fields:
+              - name: title
+                label: Group or topic
+                widget: string
+                required: true
+              - name: date
+                label: Call date
+                widget: datetime
+                time_format: false
+                format: YYYY-MM-DD
+                date_format: DD MMM YYYY
+              - name: url
+                label: Join link
+                widget: string
+                required: true
+                pattern:
+                  - ^https?://[^\s]+$
+                  - Enter a complete web address.
+      - name: intro
+        label: Meeting introduction
+        file: src/data/sections/meeting-intro.md
+        format: raw
+        fields:
+          - name: body
+            label: Introduction
+            widget: markdown
+      - name: details
+        label: Meeting and host information
+        file: src/data/sections/meeting-details.md
+        format: raw
+        fields:
+          - name: body
+            label: Details
+            widget: markdown
+            modes:
+              - raw
+  - name: site
+    label: Website pages
+    files:
+      - name: home
+        label: Homepage
+        file: src/data/home.json
+        format: json
+        field_groups:
+          - name: welcome
+            label: Welcome
+            fields:
+              - name: headline
+                label: Headline
+                widget: string
+              - name: intro
+                label: Introduction
+                widget: text
+              - name: projectsLabel
+                label: Projects button
+                widget: string
+              - name: imageAlt
+                label: Photo description
+                widget: string
+          - name: partners
+            label: Partners
+            fields:
+              - name: partnersHeading
+                label: Partners heading
+                widget: string
+              - name: partners
+                label: Partners
+                widget: list
+                field:
+                  name: partner
+                  label: Partner
+                  widget: string
+          - name: meetings
+            label: Meetings
+            fields:
+              - name: venuesHeading
+                label: Venues heading
+                widget: string
+              - name: venuesIntro
+                label: Venues introduction
+                widget: text
+              - name: links
+                label: Meeting links
+                widget: list
+                fields:
+                  - name: label
+                    label: Link text
+                    widget: string
+                  - name: url
+                    label: URL
+                    widget: string
+                    pattern:
+                      - ^(https://|/[^/])
+                      - Use https:// or a site path.
+              - name: callsHeading
+                label: Conference calls heading
+                widget: string
+          - name: vision
+            label: Vision
+            fields:
+              - name: visionHeading
+                label: Vision heading
+                widget: string
+              - name: vision
+                label: Vision cards
+                widget: list
+                fields:
+                  - name: title
+                    label: Title
+                    widget: string
+                  - name: image
+                    label: Image path
+                    widget: string
+                  - name: items
+                    label: Goals
+                    widget: list
+                    field:
+                      name: goal
+                      label: Goal
+                      widget: string
+          - name: mission
+            label: Mission
+            fields:
+              - name: missionHeading
+                label: Mission heading
+                widget: string
+              - name: mission
+                label: Mission
+                widget: list
+                field:
+                  name: paragraph
+                  label: Paragraph
+                  widget: text
+          - name: site
+            label: Site identity
+            fields:
+              - name: title
+                label: Browser title
+                widget: string
+              - name: organization
+                label: Organization
+                widget: string
+      - name: about
+        label: About VQEG
+        file: src/data/page/about.mdx
+        format: frontmatter
+        fields: &a1
+          - name: title
+            label: Title
+            widget: string
+          - name: source
+            widget: hidden
+          - name: body
+            label: Content
+            widget: markdown
+            modes:
+              - raw
+            hint: Edit the text and preserve any HTML tags and MDX components.
+      - name: board
+        label: Board
+        file: src/data/page/board.mdx
+        format: frontmatter
+        fields: *a1
+      - name: email-reflectors
+        label: Email Reflectors
+        file: src/data/page/email-reflectors.mdx
+        format: frontmatter
+        fields: *a1
+      - name: outreach-and-tutorials
+        label: Support for VQEG Activities
+        file: src/data/page/outreach-and-tutorials.mdx
+        format: frontmatter
+        fields: *a1
+      - name: projects
+        label: Projects overview
+        file: src/data/page/projects.mdx
+        format: frontmatter
+        fields: *a1
+      - name: video-datasets-and-organizations
+        label: Video Datasets and Organizations
+        file: src/data/page/video-datasets-and-organizations.mdx
+        format: frontmatter
+        fields: *a1
+  - name: projects
+    label: Projects
+    label_singular: Project
+    folder: src/data/page/projects
+    create: true
+    extension: mdx
+    format: frontmatter
+    summary: '{{filename | upper}} · {{status}}'
+    view_filters:
+      - { label: Active, field: status, eq: active }
+      - { label: Completed, field: status, eq: completed }
+      - { label: Dormant, field: status, eq: dormant }
+    view_groups:
+      groups:
+        - { name: status, label: Status, field: status }
+      default: status
+    fields:
+      - { name: title, label: Page title, widget: string }
+      - name: status
+        label: Status
+        widget: select
+        default: active
+        options:
+          - { label: Active, value: active }
+          - { label: Completed, value: completed }
+          - { label: Dormant, value: dormant }
+        hint: Moving the project updates its section on the Projects page after publication.
+      - name: categories
+        label: Active working group categories
+        widget: select
+        multiple: true
+        required: false
+        options: [Subjective Methods, Objective Metrics, Industry and Applications, Support and Outreach]
+        hint: Choose all that apply. Active projects with none selected appear under Other working groups.
+      - name: body
+        label: Project content
+        widget: markdown
+        modes: [raw]
+        hint: Preserve existing HTML tags and MDX components.
+      - {
+          name: listingLabel,
+          label: Short link label,
+          widget: string,
+          required: false,
+          hint: Defaults to the page title.,
+        }
+      - { name: fullName, label: Expanded project name, widget: string, required: false }
+      - { name: note, label: History or completion note, widget: text, required: false }
+      - {
+          name: order,
+          label: Position in section,
+          widget: number,
+          min: 1,
+          required: false,
+          hint: Leave blank to list after numbered projects.,
+        }
+      - { name: slug, widget: hidden }
+      - { name: reference, widget: hidden }
+      - { name: referenceUrl, widget: hidden }
+      - { name: source, widget: hidden }

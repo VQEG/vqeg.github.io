@@ -1,0 +1,11 @@
+{
+  "name": "vqeg-meeting-archive",
+  "main": "index.mjs",
+  "compatibility_date": "2026-10-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "r2_buckets": [{ "binding": "ARCHIVE", "bucket_name": "vqeg-meeting-files" }],
+  "vars": {
+    "ARCHIVE_URL": "https://pub-92a02ae455b849f6b7d7ef6ec43e58b9.r2.dev",
+  },
+}

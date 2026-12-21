@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>VQEG website editor</title>
+  </head>
+  <body>
+    <script is:inline src="https://unpkg.com/@sveltia/cms@5.15.0/dist/sveltia-cms.js"></script>
+    <script is:inline src="./file-managers.js"></script>
+    <script define:vars={{ archiveApi: import.meta.env.PUBLIC_ARCHIVE_API || '' }}>
+      if (archiveApi) {
+        const dashboard = new URL('/manage/', archiveApi);
+        CMS.registerCustomPage({
+          id: 'meeting-files',
+          label: 'Manage meeting files',
+          icon: 'folder_open',
+          url: dashboard.href,
+          newTab: true,
+        });
+
+        // Sveltia hides its global toolbar when the entry editor is open.
+        document.addEventListener(
+          'click',
+          (event) => {
+            const link = event.target.closest('a[href="../meetings/#meeting-files"]');
+            if (!link) return;
+            const url = new URL(dashboard);
+            const entry = location.hash.match(/^#\/collections\/meetings\/entries\/([^/?]+)/);
+            if (entry) url.searchParams.set('entry', decodeURIComponent(entry[1]));
+            else if (location.hash.startsWith('#/collections/meetings/new')) url.searchParams.set('new', '1');
+            else return;
+            event.preventDefault();
+            window.open(url.href, '_blank', 'noopener');
+          },
+          true
+        );
+      }
+    </script>
+  </body>
+</html>

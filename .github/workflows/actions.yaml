@@ -33,6 +33,9 @@ jobs:
       - name: Run checks
         run: npm run check
 
+      - name: Check meeting file management
+        run: node --test archive-worker/*.test.mjs
+
   build:
     name: Build
     needs: check

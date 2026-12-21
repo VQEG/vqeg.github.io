@@ -1,6 +1,0 @@
-- 14–18 December 2026, [VQEG online meeting](/meetings/virtual)
-- 21 December 2026, JEG-Hybrid, [Zoom meeting link](https://th-deg-de.zoom.us/j/81780467139#success)
-- 18 January 2027, JEG-Hybrid, [Zoom meeting link](https://th-deg-de.zoom.us/j/81780467139#success)
-- 1 February 2027, JEG-Hybrid, [Zoom meeting link](https://th-deg-de.zoom.us/j/81780467139#success)
-- 15 February 2027, JEG-Hybrid, [Zoom meeting link](https://th-deg-de.zoom.us/j/81780467139#success)
-- 24–27 May 2027, [VQEG in-person meeting](/meetings/in-person) in New York, USA, hosted by AT&T

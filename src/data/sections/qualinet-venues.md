@@ -8,4 +8,4 @@ Meetings shift from country to country
 - **[Open meetings](/meetings 'Meetings Home')**
 - VQEG on **[LinkedIn](https://www.linkedin.com/company/vqeg-video-quality-experts-group/)**
 
-## Upcoming Conference Calls
+## Upcoming Calls and Meetings
