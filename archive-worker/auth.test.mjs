@@ -34,7 +34,9 @@ test('OAuth keeps the selected meeting, verifies state and PKCE, and stores only
     assert.equal(options.headers.Authorization, 'Bearer mock-token');
     return Response.json({ id: 123, login: 'example', type: 'User' });
   });
-  const callback = '/manage/callback?code=test-code&state=';
+  const callback = '/manage/callback?code=test-code&iss=https%3A%2F%2Fgithub.com%2Flogin%2Foauth&state=';
+  const wrongIssuer = callback.replace('github.com', 'other.example') + auth.searchParams.get('state');
+  assert.equal((await get(wrongIssuer, cookie)).status, 401);
   assert.equal((await get(callback + 'wrong', cookie)).status, 401);
   assert.equal((await get(callback + auth.searchParams.get('state'))).status, 401);
   assert.equal(requests, 0);
