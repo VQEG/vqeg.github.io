@@ -5,8 +5,7 @@ backend:
   repo: VQEG/vqeg.github.io
   branch: master
   auth_type: additions
-  # Local trial only. Replace with the verified VQEG Additions Worker URL before rollout.
-  base_url: https://auth.vqeg.invalid
+  base_url: https://sveltia-cms-additions.vqeg.workers.dev
 
 publish_mode: editorial_workflow
 output:
