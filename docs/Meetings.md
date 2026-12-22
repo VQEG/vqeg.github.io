@@ -11,7 +11,7 @@ Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) 
 3. Under **Venue and host**, add the location, organizer and contact email. The organizer is the person visitors see. File permissions are a separate field.
 4. Under **Registration and links**, enter the attendance form, presentation submission form, schedule and minutes URLs. Leave pending links blank. Keep registration responses private.
 5. Under **Instructions**, describe deadlines, travel and participation. Check copied dates, names, email addresses and form links.
-6. Save a draft and request review. After the pull request merges and Pages publishes, open [Meetings](https://vqeg.github.io/meetings/) and check the new entry and its links.
+6. Save a draft and follow the pull request steps in [[Editing]]. After the pull request merges and Pages publishes, open [Meetings](https://vqeg.github.io/meetings/) and check the new entry and its links.
 
 The homepage, Meetings and Qualinet pages use the same event dates. The first build after the last day moves the event to Past meetings. Keep its file in `src/data/meetings/` to retain the page URL and assignments.
 

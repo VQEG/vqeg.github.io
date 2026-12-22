@@ -77,7 +77,7 @@ sequenceDiagram
     end
     E->>C: Save the meeting draft
     C->>G: Submit the change for review
-    Note over G,P: Review and merge<br/>to master
+    Note over G,P: Merge to master after checks<br/>and any required review
     G->>P: Actions publishes the site<br/>and meeting index
     H->>W: Open the dashboard
     W-->>H: Redirect to GitHub
@@ -103,8 +103,8 @@ Ordinary page edits follow the same review and deployment steps without the host
 ## Prepare the repository
 
 1. Confirm that the GitHub organization owns `VQEG/vqeg.github.io` and that the default branch is `master`. In [Pages settings](https://github.com/VQEG/vqeg.github.io/settings/pages), set **Source** to **GitHub Actions**.
-2. Review [the file administrators](../src/data/file-roles.json) and [code owners](../.github/CODEOWNERS). Keep [website-chairs](https://github.com/orgs/VQEG/teams/website-chairs) visible to organization members with explicit Write access to the repository. Include at least two reviewers so one can approve the other’s meeting changes.
-3. In [repository rulesets](https://github.com/VQEG/vqeg.github.io/settings/rules), protect `master`. Require pull requests, code owner review, approval after changes and the **Check** and **Build** checks. Review bypass permissions. Verify the rule with a test PR. See [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
+2. Review [the file administrators](../src/data/file-roles.json) and [code owners](../.github/CODEOWNERS). Keep [website-chairs](https://github.com/orgs/VQEG/teams/website-chairs) visible to organization members with explicit Write access to the repository. Limit membership to trusted general chairs and site administrators.
+3. Protect `master` with two rulesets. [default](https://github.com/VQEG/vqeg.github.io/settings/rules/30110610) blocks deletion and force pushes and requires **Check** and **Build**. [Website reviews](https://github.com/VQEG/vqeg.github.io/settings/rules/30200049) requires a pull request, one approval and code owner review. Give `website-chairs` bypass access **For pull requests only** on the review ruleset alone. Keep the separate `@slhck` administrator bypass on both. See [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
 4. Publish the site as described in [[Deployment]]. Verify that the [published meeting index](https://vqeg.github.io/meetings/archive.json) returns JSON directly. The Worker rejects redirects.
 
 ## Select the Cloudflare account

@@ -6,7 +6,7 @@ Open [Sveltia CMS](https://vqeg.github.io/admin/), the website’s content manag
 
 1. Choose a collection, which is a group of similar pages or entries. Open the entry you want to change, edit the fields and save a draft.
 2. Open the proposed change under GitHub [pull requests](https://github.com/VQEG/vqeg.github.io/pulls). Check the text and the settings at the top of the file, called frontmatter.
-3. Ask a second editor to review it. Once the automated checks pass and a reviewer approves, merge the change.
+3. Wait for **Check** and **Build** to pass. Regular editors need one approval. If GitHub requests a code owner, ask that person or team to review. General chairs can merge any pull request in GitHub without waiting for approval. See [[Access]].
 4. Follow the build under [Pages deployments](https://github.com/VQEG/vqeg.github.io/actions/workflows/deploy.yml). When it finishes, open the edited page on the [VQEG website](https://vqeg.github.io/) and check the result.
 
 ## Find the right field

@@ -24,7 +24,7 @@ For editors who sign in with GitHub, check their repository access too. Add them
 
 - With **GitHub sign-in**, Sveltia uses the person's own GitHub permissions. Team membership alone does not grant CMS access.
 - With a **local Sveltia Editor account**, the GitHub App can write on the editor's behalf without team membership.
-- Anyone with **Write access** can also use GitHub directly. The rules for `master` require a pull request and passing checks, plus code owner review for covered files, unless the contributor has explicit bypass permission.
+- Anyone with **Write access** can also use GitHub directly. The same merge rules apply to changes made through GitHub and Sveltia.
 
 For global file access, open a pull request changing the relevant object in `src/data/file-roles.json`. Use a lowercase login as the key and its verified numeric ID as the value. Confirm the account with the person and check the GitHub profile before merging.
 
@@ -42,9 +42,14 @@ Assignments are public in Git. Sveltia records numeric IDs alongside the usernam
 
 After publication, check the [published meeting index](https://vqeg.github.io/meetings/archive.json). It contains global IDs and each meeting's `fileManagers` ID list. The Worker reads this index on each operation, including during an existing session. Allow for Pages deployment and cache propagation. A draft or failed build leaves the previous grants in effect. For an urgent suspension, disable the Worker route until you verify the published correction.
 
-## Protect the source of permissions
+## Who can merge a pull request?
 
-The [website-chairs team](https://github.com/orgs/VQEG/teams/website-chairs) reviews meeting entries, host assignments and global file roles. One team member other than the pull request author can approve these changes. For example, Kjell can approve a meeting Ioannis submitted through GitHub sign-in. If the pull request also changes protected technical files, it needs approval from `@slhck` for those files. See [CODEOWNERS](../.github/CODEOWNERS).
+Regular editors, including project co-chairs, need one approval from someone with Write access and passing **Check** and **Build** checks. For paths listed in [CODEOWNERS](../.github/CODEOWNERS), each covered file needs approval from one of its listed owners. A code owner’s approval counts toward the one required approval.
+
+- The [website-chairs team](https://github.com/orgs/VQEG/teams/website-chairs) reviews meeting entries, host assignments and global file roles.
+- `@slhck` reviews the listed technical files, including workflows, CMS configuration and the archive Worker.
+
+Members of `website-chairs` can merge **any** pull request in GitHub without approval once the checks pass. This applies even when someone else opened the pull request. By merging an editor’s work this way, the chair takes responsibility for reviewing it. The team cannot push directly to `master` or skip checks. The separate administrator bypass for `@slhck` still allows both.
 
 When a chair changes, update the review team, the file roles and the Sveltia user list separately. See [[Setup]].
 
