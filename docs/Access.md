@@ -44,7 +44,11 @@ After publication, check the [published meeting index](https://vqeg.github.io/me
 
 ## Protect the source of permissions
 
-Enable branch protection before allowing live writes. The [code owners file](../.github/CODEOWNERS) identifies the reviewer for permissions, admin code, Worker and workflow changes. GitHub enforces those reviews only when configured. See [[Setup]]. Treat all code that can change the published index, including MDX, as trusted code. Check the target folder on every permission change. Renaming a folder changes the files the meeting controls.
+The [website-chairs team](https://github.com/orgs/VQEG/teams/website-chairs) reviews meeting entries, host assignments and global file roles. One team member other than the pull request author can approve these changes. For example, Kjell can approve a meeting Ioannis submitted through GitHub sign-in. If the pull request also changes protected technical files, it needs approval from `@slhck` for those files. See [CODEOWNERS](../.github/CODEOWNERS).
+
+When a chair changes, update the review team, the file roles and the Sveltia user list separately. See [[Setup]].
+
+Treat all code that can change the published index, including MDX, as trusted code. Check the target folder on every permission change. Renaming a folder changes the files the meeting controls.
 
 [Deployment]: Deployment.md
 [Meetings]: Meetings.md

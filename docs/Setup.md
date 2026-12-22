@@ -103,7 +103,7 @@ Ordinary page edits follow the same review and deployment steps without the host
 ## Prepare the repository
 
 1. Confirm that the GitHub organization owns `VQEG/vqeg.github.io` and that the default branch is `master`. In [Pages settings](https://github.com/VQEG/vqeg.github.io/settings/pages), set **Source** to **GitHub Actions**.
-2. Review [the file administrators](../src/data/file-roles.json) and [code owners](../.github/CODEOWNERS). Add a second trusted reviewer with repository write access so an admin can get their own changes reviewed.
+2. Review [the file administrators](../src/data/file-roles.json) and [code owners](../.github/CODEOWNERS). Keep [website-chairs](https://github.com/orgs/VQEG/teams/website-chairs) visible to organization members with explicit Write access to the repository. Include at least two reviewers so one can approve the other’s meeting changes.
 3. In [repository rulesets](https://github.com/VQEG/vqeg.github.io/settings/rules), protect `master`. Require pull requests, code owner review, approval after changes and the **Check** and **Build** checks. Review bypass permissions. Verify the rule with a test PR. See [GitHub code owners](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners).
 4. Publish the site as described in [[Deployment]]. Verify that the [published meeting index](https://vqeg.github.io/meetings/archive.json) returns JSON directly. The Worker rejects redirects.
 

@@ -1,9 +1,10 @@
-# Changes to file access or the code that enforces it require admin review.
-# Enable required code owner reviews on master in GitHub.
+# Any other chair or file administrator on the team can approve these changes.
+/src/data/file-roles.json @VQEG/website-chairs
+/src/data/meetings/ @VQEG/website-chairs
+
+# Keep the review rules and the code enforcing access under technical review.
 /.github/ @slhck
 /archive-worker/ @slhck
-/src/data/file-roles.json @slhck
-/src/data/meetings/ @slhck
 /src/data/meeting.ts @slhck
 /src/pages/meetings/ @slhck
 /src/pages/admin/ @slhck
