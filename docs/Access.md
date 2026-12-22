@@ -2,7 +2,7 @@
 
 [All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Meetings]] · [[Setup]] · [[Deployment]]
 
-Use [Sveltia CMS](https://vqeg.github.io/admin/) to edit website content and [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) to publish documents. Both use GitHub to identify you. Each checks your permissions separately.
+Use [Sveltia CMS](https://vqeg.github.io/admin/) to edit website content and [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) to publish documents. Meeting File Management requires GitHub sign-in. Sveltia supports both GitHub sign-in and local CMS accounts. Each service checks permissions separately.
 
 | Responsibility     | How to grant it                                                              | What it permits                                |
 | ------------------ | ---------------------------------------------------------------------------- | ---------------------------------------------- |
@@ -19,6 +19,12 @@ Manage email roles separately in [Postorius](https://lists.vqeg.org/postorius/li
 ## Add or remove a person
 
 For a single event use [[Meetings]]. For a website editor, enable GitHub sign-in in Additions, enter their name and GitHub username and choose the appropriate role. To change it, open the user's menu and select **Edit User**.
+
+For editors who sign in with GitHub, check their repository access too. Add them to [website-editors](https://github.com/orgs/VQEG/teams/website-editors) if they need Write access to create branches and pull requests. Organization owners already have access. Team membership and the Sveltia user list are managed separately.
+
+- With **GitHub sign-in**, Sveltia uses the person's own GitHub permissions. Team membership alone does not grant CMS access.
+- With a **local Sveltia Editor account**, the GitHub App can write on the editor's behalf without team membership.
+- Anyone with **Write access** can also use GitHub directly. The rules for `master` require a pull request and passing checks, plus code owner review for covered files, unless the contributor has explicit bypass permission.
 
 For global file access, open a pull request changing the relevant object in `src/data/file-roles.json`. Use a lowercase login as the key and its verified numeric ID as the value. Confirm the account with the person and check the GitHub profile before merging.
 
