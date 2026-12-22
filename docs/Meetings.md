@@ -7,7 +7,7 @@ Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) 
 ## Create or update an entry
 
 1. Enter a title, format and dates. Use the same first and last day for a one-day event.
-2. Choose a unique **Archive folder** such as `2027_05_ATT_USA`. Keep it unchanged after publication, even if the date moves. The folder determines which files the hosts can change.
+2. Choose a unique **Archive folder** such as `2027_05_ATT_USA`. Start with the year and two-digit month (`01`–`12`), then use letters A–Z or a–z with a single underscore between words. Keep the folder name unchanged after publication, even if the date moves. The folder determines which files the hosts can change.
 3. Under **Venue and host**, add the location, organizer and contact email. The organizer is the person visitors see. File permissions are a separate field.
 4. Under **Registration and links**, enter the attendance form, presentation submission form, schedule and minutes URLs. Leave pending links blank. Keep registration responses private.
 5. Under **Instructions**, describe deadlines, travel and participation. Check copied dates, names, email addresses and form links.

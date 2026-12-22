@@ -22,7 +22,7 @@ export const meetingSchema = z
     submissions: optionalLink,
     schedule: optionalLink,
     minutes: optionalLink,
-    archiveFolder: z.string().regex(/^[0-9]{4}_(0[1-9]|1[0-2])_[A-Za-z0-9_-]+$/),
+    archiveFolder: z.string().regex(/^[0-9]{4}_(?:0[1-9]|1[0-2])_[A-Za-z]+(?:_[A-Za-z]+)*$/),
     source: z.string().nullish(),
   })
   .refine(

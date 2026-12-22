@@ -59,8 +59,8 @@ collections:
             unique: true
             hint: Use a new folder for each meeting, for example 2027_05_ATT_USA. Keep it unchanged after publishing.\n[Manage meeting files](../meetings/#meeting-files)
             pattern:
-              - '^[0-9]{4}_(0[1-9]|1[0-2])_[A-Za-z0-9_-]+$'
-              - Use YYYY_MM_Host_Location without spaces or slashes.
+              - '^[0-9]{4}_(?:0[1-9]|1[0-2])_[A-Za-z]+(?:_[A-Za-z]+)*$'
+              - Use a four-digit year, month 01–12 and letters A–Z or a–z with single underscores between words, for example 2027_05_ATT_USA.
           - name: source
             widget: hidden
       - name: venue
