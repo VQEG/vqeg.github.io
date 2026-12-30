@@ -14,6 +14,7 @@ During testing, use the [GitHub Pages and Cloudflare addresses](docs/Setup.md#te
 Start with the [documentation index](docs/README.md).
 
 - [Edit pages and projects](docs/Editing.md)
+- [Run a meeting from registration through handover](docs/MeetingPlaybook.md)
 - [Create a meeting and assign hosts](docs/Meetings.md)
 - [Upload or manage meeting files](docs/Files.md)
 - [Manage access](docs/Access.md) and [set up the services](docs/Setup.md)
