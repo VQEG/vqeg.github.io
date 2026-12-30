@@ -97,7 +97,7 @@ collections:
             label: Contact email
             widget: string
             required: true
-            default: meeting@lists.vqeg.org
+            default: meetings@lists.vqeg.org
             pattern:
               - ^[^@\s]+@[^@\s]+\.[^@\s]+$
               - Enter an email address.

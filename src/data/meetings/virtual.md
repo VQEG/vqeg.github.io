@@ -1,16 +1,18 @@
 ---
 title: "VQEG online meeting"
 start: "2026-12-14"
-end: "2026-12-18"
+end: "2026-12-17"
 format: "Online"
+host: "RISE, Sweden"
 archiveFolder: "2026_12_VQEG_online"
-contact: "meeting@lists.vqeg.org"
-registration: "https://docs.google.com/spreadsheets/d/1f0kUzL-4M4RU1o4Y1yFkvlr5qYEQ-5Z_04dp8NP0tA0/edit?usp=sharing"
+contact: "meetings@lists.vqeg.org"
 submissions: "https://docs.google.com/spreadsheets/d/1n4zMoaofc7XrrwR-UyASK3JvJn2yg1A_q72aO2_HSec/edit?usp=sharing"
 schedule: "https://docs.google.com/spreadsheets/d/1szHXyVibek-YqHxIzoNlppetGeafh07EZ-7q6cBMphs/edit?usp=sharing"
 minutes: "https://docs.google.com/document/d/1rofvbeezm9_BScbU_phIxV9NNECpHPnuShL7Vb9TV_s/edit?usp=sharing"
 source: "meetings-home/vqeg-meeting-virtual/index.html"
 ---
+
+[Watch the session recordings on YouTube](https://www.youtube.com/playlist?list=PLf1yLQHSo_Nc).
 
 ## Requesting Time for Presentations and Discussions
 

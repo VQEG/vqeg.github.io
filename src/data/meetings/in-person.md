@@ -8,7 +8,7 @@ host: "AT&T"
 location: "New York, USA"
 address: "33 Thomas Street, New York, NY 10007"
 organizer: "Eric Petajan (AT&T)"
-contact: "meeting@lists.vqeg.org"
+contact: "meetings@lists.vqeg.org"
 source: "meetings-home/vqeg-meeting-information/index.html"
 ---
 
