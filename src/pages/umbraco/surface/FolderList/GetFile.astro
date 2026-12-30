@@ -1,0 +1,32 @@
+---
+import { getEntry } from 'astro:content';
+import ContentPage from '~/components/vqeg/ContentPage.astro';
+import VqegLayout from '~/layouts/VqegLayout.astro';
+import { archiveKeys, defaultArchiveUrl } from '~/remark/rewrite-archive-urls.mjs';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const archive = process.env.ARCHIVE_URL || defaultArchiveUrl;
+const pages = await Promise.all([getEntry('page', 'meetings'), getEntry('page', 'publications-and-software')]);
+const keys = pages.flatMap((page) => archiveKeys(page?.body ?? ''));
+---
+
+<VqegLayout title="VQEG file archive">
+  <ContentPage title="VQEG file archive">
+    <p id="download" data-archive={archive} data-keys={JSON.stringify(keys)}>
+      If your download doesn't start, look for the file in
+      <a href={`${base}/meetings/#meeting-files`}>Meeting files</a> or
+      <a href={`${base}/publications-and-software/#vqeg-publication-archives`}>Publication archives</a>.
+    </p>
+  </ContentPage>
+</VqegLayout>
+
+<script>
+  import { lookupDownload } from '~/remark/legacy-archive.mjs';
+  import { archiveFileUrl } from '~/remark/rewrite-archive-urls.mjs';
+
+  const download = document.getElementById('download')?.dataset;
+  if (download?.archive && download.keys) {
+    const key = lookupDownload(location.search + location.hash, JSON.parse(download.keys));
+    if (key) location.replace(archiveFileUrl(download.archive, key));
+  }
+</script>

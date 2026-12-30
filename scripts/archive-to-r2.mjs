@@ -55,7 +55,8 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { archiveKey, archiveScheme } from '../src/remark/rewrite-archive-urls.mjs';
+import { legacyKey } from '../src/remark/legacy-archive.mjs';
+import { archiveKeys } from '../src/remark/rewrite-archive-urls.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, '..');
@@ -72,14 +73,11 @@ const localOnly = args.includes('--local');
 const concurrency = 4;
 
 // Body that the old server returns (with status 200) for a missing file
-const missingBody = 'File does not exist.';
+const missingBodies = ['File does not exist.', 'File is not available.'];
 
 // Download URL and page ID on the old vqeg.org for each key prefix in R2
 const oldDownloadUrl = 'https://vqeg.org/umbraco/surface/FolderList/GetFile';
 const oldPageIds = { meetings: 1669, publications: 5448 };
-
-// Markdown link to an archive file
-const linkPattern = new RegExp(`\\]\\((${archiveScheme}[^\\s)]*(?:\\([^\\s)]*\\)[^\\s)]*)*)\\)`, 'g');
 
 /** Return the MDX files below a directory. */
 function pages(dir) {
@@ -94,9 +92,7 @@ function pages(dir) {
 function archiveLinks() {
   const links = new Map();
   for (const page of pages(pagesDir)) {
-    for (const match of readFileSync(page, 'utf8').matchAll(linkPattern)) {
-      links.set(archiveKey(match[1]), relative(root, page));
-    }
+    for (const key of archiveKeys(readFileSync(page, 'utf8'))) links.set(key, relative(root, page));
   }
   return links;
 }
@@ -104,7 +100,7 @@ function archiveLinks() {
 /** Return the files on the old vqeg.org that the archive links point to. */
 function oldEntries() {
   return [...archiveLinks().keys()].flatMap((key) => {
-    const [prefix, directory, ...rest] = key.split('/');
+    const [prefix, directory, ...rest] = legacyKey(key).split('/');
     const pageId = oldPageIds[prefix];
     if (!pageId || !directory || rest.length === 0) return [];
     const filename = rest.join('/');
@@ -127,9 +123,9 @@ async function remoteSize(url) {
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       const size = Number(response.headers.get('content-length'));
       if (!Number.isFinite(size)) throw new Error('no content-length');
-      if (size === missingBody.length && response.headers.get('content-type')?.startsWith('text/plain')) {
+      if (missingBodies.some((body) => body.length === size)) {
         const body = await (await fetch(url)).text();
-        if (body === missingBody) return null;
+        if (missingBodies.includes(body)) return null;
       }
       return size;
     } catch (error) {

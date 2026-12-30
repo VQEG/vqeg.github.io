@@ -34,9 +34,11 @@ Read-only access suffices for verification. Uploads require write access. Do not
 
 ## Legacy links
 
-The old download handler was `/umbraco/surface/FolderList/GetFile` with the directory, filename and page ID in the query. Page ID 1669 identified meetings and 5448 identified publications. Two original files were unavailable and remain marked as such in the static lists.
+The [legacy download page](../src/pages/umbraco/surface/FolderList/GetFile.astro) handles links to `/umbraco/surface/FolderList/GetFile` in a browser. It matches the directory and filename against the two static archive lists. Page ID 1669 selects meetings. Both 5448 and 5484 select publications. Unknown links and visitors without JavaScript get links to both archives. Automated download clients still need a direct file URL or an HTTP redirect at the edge.
 
-GitHub Pages cannot reconstruct those old download destinations from query parameters. If a redirect service is added, map the original directory and filename to the appropriate public archive prefix and test encoded filenames.
+Keep [the filename mapping](../src/remark/legacy-archive.mjs) in sync with the importer. NTIA used `2026_12_RISE_Online` for the meeting already published as `2026_12_VQEG_online`. The 2008 Word template contained literal `%20` sequences on the old server. R2 uses spaces.
+
+The April 2005 NTT proposal still returned an error on 30 December 2026. Keep it marked unavailable until a copy is recovered. Exclude registration lists from public uploads as described in [[Files]].
 
 [Deployment]: Deployment.md
 [Files]: Files.md
