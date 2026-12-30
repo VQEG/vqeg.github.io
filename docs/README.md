@@ -2,6 +2,8 @@
 
 Start with what you want to change. Check [testing availability](Setup.md#testing-addresses) before using the links below.
 
+**Organizing a meeting?** Follow the [meeting playbook](MeetingPlaybook.md) for the checklist from registration and scheduling through slide publication, minutes and handover.
+
 - **Change what a page says** in [Sveltia CMS](https://vqeg.github.io/admin/). This content management system lets editors fill in a form to change text, dates, links and host assignments. Saving a draft creates a proposed change on GitHub called a pull request. After review and merge, GitHub rebuilds the website.
 - **Publish a document** in [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/). Hosts sign in with GitHub and upload directly to their meeting. They can do this without a website editor account. Uploads are public immediately.
 - **Read the result** on the [VQEG website](https://vqeg.github.io/). Anyone can browse [Meetings](https://vqeg.github.io/meetings/) and download public documents without signing in.

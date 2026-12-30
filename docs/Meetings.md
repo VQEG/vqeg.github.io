@@ -1,6 +1,6 @@
 # Schedule a meeting
 
-[All guides](README.md) · [Testing addresses](Setup.md#testing-addresses) · [[Editing]] · [[Files]] · [[Access]]
+[All guides](README.md) | [Meeting playbook](MeetingPlaybook.md) | [Testing addresses](Setup.md#testing-addresses) | [[Editing]] | [[Files]] | [[Access]]
 
 Open [Meetings in Sveltia](https://vqeg.github.io/admin/#/collections/meetings) to create the public listing or change its details. Choose **New** or open a previous meeting and select **⋮ → Duplicate** beside Save. Chairs and admins can also use **New meeting** or **Edit meeting details** in [Meeting File Management](https://vqeg-meeting-archive.vqeg.workers.dev/manage/) if they also have editor access.
 
